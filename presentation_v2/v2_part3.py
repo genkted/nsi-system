@@ -1,8 +1,12 @@
 """Слайды 9–16 второй версии презентации: скриншоты, видео, тесты, итоги."""
 
+from pathlib import Path
+
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from v2_helpers import *  # noqa: F401,F403
+
+HERE = Path(__file__).resolve().parent
 
 
 # 9. Карточка записи ----------------------------------------------------------- #
@@ -101,25 +105,27 @@ def s13(prs):
     text_block(s, X0, 5.72, CW, 1.2, [P(t, size=13.5, bullet="2E75B6", space=6, line=1.04) for t in notes])
 
 
-# 14. Слайд под видеозапись ---------------------------------------------------- #
+# 14. Демонстрация работы системы (видеозапись) -------------------------------- #
 def s14(prs):
     s = new_slide(prs)
     header(s, "Демонстрация работы системы")
     vx, vy, vw, vh = 0.6, 1.4, 8.75, 4.92
-    rect(s, vx, vy, vw, vh, fill=rgb("1F1F1F"), line=BLUE, lw=1.5, dash="dash")
-    cx, cy = vx + vw / 2, vy + vh / 2
-    tri = rect(s, cx - 0.4, cy - 1.35, 0.8, 0.9, fill=BLUE, line=None, shape=MSO_SHAPE.ISOSCELES_TRIANGLE)
-    tri.rotation = 90
-    text_block(s, vx, cy - 0.30, vw, 0.5, [P("Место для видеозаписи", size=23, color=WHITE, bold=True,
-                                              align=PP_ALIGN.CENTER, space=0)])
-    text_block(s, vx, cy + 0.17, vw, 0.3, [P("PowerPoint: Вставка → Видео → Видео с этого устройства",
-                                              size=11.5, color=rgb("A6A6A6"), align=PP_ALIGN.CENTER, space=0)])
-    text_block(s, vx, cy + 0.45, vw, 0.3, [P("Ориентировочная длительность: 1,5–2 минуты",
-                                              size=11.5, color=rgb("A6A6A6"), align=PP_ALIGN.CENTER, space=0)])
+    video = HERE / "video" / "demo_nsi.mp4"
+    poster = HERE / "video" / "poster.png"
+    if video.exists() and poster.exists():
+        s.shapes.add_movie(
+            str(video), Inches(vx), Inches(vy), Inches(vw), Inches(vh),
+            poster_frame_image=str(poster), mime_type="video/mp4",
+        )
+    else:
+        rect(s, vx, vy, vw, vh, fill=rgb("1F1F1F"), line=BLUE, lw=1.5, dash="dash")
+        text_block(s, vx, vy + vh / 2 - 0.25, vw, 0.5, [P(
+            "Место для видеозаписи", size=23, color=WHITE, bold=True,
+            align=PP_ALIGN.CENTER, space=0)])
 
     rx = 9.75
     rw = XR - rx
-    heading(s, rx, 1.42, rw, "Что показать в записи", size=14.5)
+    heading(s, rx, 1.42, rw, "Что показано в записи", size=14.5)
     items = [
         "Вход в систему и дашборд.",
         "Справочник «Материалы» и список записей.",
@@ -132,9 +138,9 @@ def s14(prs):
     paras = [RP([(f"{i}. ", {"bold": True, "color": BLUE}), (t, {})], size=13, space=9, line=1.05, indent=0.26)
              for i, t in enumerate(items, 1)]
     text_block(s, rx, 1.86, rw, 3.9, paras)
-    text_block(s, rx, 5.85, rw, 0.7, [P(
-        "После вставки ролика удалите подсказки внутри рамки и этот список, если он не нужен.",
-        size=11, color=GRAY, space=0, line=1.04)])
+    text_block(s, rx, 5.75, rw, 1.0, [P(
+        "Запись экрана 1600×900, 1 мин 29 с, без звука. В кадре — курсор и номер шага; "
+        "запуск — щелчком по кадру.", size=11, color=GRAY, space=0, line=1.06)])
 
 
 # 15. Тестирование и развёртывание --------------------------------------------- #
