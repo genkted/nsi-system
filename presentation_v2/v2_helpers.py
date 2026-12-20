@@ -21,9 +21,9 @@ def rgb(h):
     return RGBColor.from_string(h)
 
 
-NAVY = rgb("1F3864")
-BLUE = rgb("2E75B6")
-PALE = rgb("DEEAF6")
+NAVY = rgb("3D2B1F")
+BLUE = rgb("B45309")
+PALE = rgb("F7EBDD")
 DARK = rgb("262626")
 GRAY = rgb("595959")
 MID = rgb("808080")
@@ -55,7 +55,7 @@ def style_run(run, size=16, bold=False, color=DARK, font=SANS, italic=False):
         el.set("typeface", font)
 
 
-def _set_bullet(p, color="2E75B6", indent=0.22, char="•"):
+def _set_bullet(p, color="B45309", indent=0.22, char="•"):
     pPr = p._p.get_or_add_pPr()
     pPr.set("marL", str(int(Inches(indent))))
     pPr.set("indent", str(int(-Inches(indent))))
@@ -82,7 +82,7 @@ def text_block(slide, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, margins=(0, 0, 0
         p.space_before = Pt(para.get("before", 0))
         p.line_spacing = para.get("line", 1.05)
         if para.get("bullet"):
-            _set_bullet(p, para["bullet"] if isinstance(para["bullet"], str) else "2E75B6",
+            _set_bullet(p, para["bullet"] if isinstance(para["bullet"], str) else "B45309",
                         para.get("indent", 0.22), para.get("char", "•"))
         for text, st in (para.get("runs") or [(para.get("t", ""), {})]):
             r = p.add_run()

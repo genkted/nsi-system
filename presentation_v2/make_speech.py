@@ -15,8 +15,8 @@ from docx.shared import Cm, Pt, RGBColor  # noqa: E402
 
 import speech_data as D  # noqa: E402
 
-NAVY = "1F3864"
-BLUE = "2E75B6"
+NAVY = "3D2B1F"
+BLUE = "B45309"
 DARK = "262626"
 GRAY = "595959"
 SOFT = "F2F2F2"

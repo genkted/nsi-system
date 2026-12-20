@@ -36,7 +36,7 @@ def s02(prs):
         "Изменения не фиксируются — не видно, кто, что и когда поменял.",
         "Данные переносят вручную в ERP/MES, ошибки обнаруживаются уже в производстве.",
     ]
-    text_block(s, X0, 1.8, 5.8, 3.4, [P(t, size=16.5, bullet="2E75B6", space=12, line=1.07) for t in left])
+    text_block(s, X0, 1.8, 5.8, 3.4, [P(t, size=16.5, bullet="B45309", space=12, line=1.07) for t in left])
 
     rx = 6.83
     rw = XR - rx
@@ -47,7 +47,7 @@ def s02(prs):
         "Долгое согласование и потерянные правки.",
         "Нет разграничения прав: редактировать может любой сотрудник.",
     ]
-    text_block(s, rx, 1.8, rw, 3.4, [P(t, size=16.5, bullet="2E75B6", space=12, line=1.07) for t in right])
+    text_block(s, rx, 1.8, rw, 3.4, [P(t, size=16.5, bullet="B45309", space=12, line=1.07) for t in right])
 
     rect(s, X0, 5.55, CW, 1.0, fill=PALE)
     rect(s, X0, 5.55, 0.09, 1.0, fill=BLUE)
@@ -74,7 +74,7 @@ def s03(prs):
         "Модульный монолит и один веб-интерфейс.",
         "Реальная интеграция с ERP/MES не разворачивалась: API, webhooks и учёт использования проверены на демо-данных.",
     ]
-    text_block(s, X0, 4.28, lw + 0.15, 2.4, [P(t, size=14.5, bullet="2E75B6", space=9, line=1.06) for t in scope])
+    text_block(s, X0, 4.28, lw + 0.15, 2.4, [P(t, size=14.5, bullet="B45309", space=9, line=1.06) for t in scope])
 
     rx = 5.55
     rw = XR - rx
@@ -134,4 +134,4 @@ def s04(prs):
         "Гибридная модель данных: типовые поля и JSON, поэтому новый справочник не требует миграции БД.",
         "Асинхронные операции: импорт и экспорт, проверки качества, поиск дубликатов, пересчёт критичности.",
     ]
-    text_block(s, X0, 5.4, CW, 1.5, [P(t, size=15, bullet="2E75B6", space=9, line=1.06) for t in notes])
+    text_block(s, X0, 5.4, CW, 1.5, [P(t, size=15, bullet="B45309", space=9, line=1.06) for t in notes])

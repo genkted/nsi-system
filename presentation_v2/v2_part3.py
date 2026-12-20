@@ -25,7 +25,7 @@ def s09(prs):
         "При повторной правке утверждённая запись возвращается на проверку.",
         "Действия зависят от статуса: утвердить, изменить, перевести в архив.",
     ]
-    text_block(s, rx, 1.84, rw, 4.6, [P(t, size=15, bullet="2E75B6", space=11, line=1.07) for t in bullets])
+    text_block(s, rx, 1.84, rw, 4.6, [P(t, size=15, bullet="B45309", space=11, line=1.07) for t in bullets])
 
 
 # 10. Качество данных ---------------------------------------------------------- #
@@ -41,7 +41,7 @@ def s10(prs):
         "Правила задаются на справочник и атрибут: обязательность, формат, диапазон, уникальность, ссылка, межполевое условие. Серьёзность — предупреждение, ошибка или критическая.",
         "У «Материалов» три правила, два прогона и два замечания (открыто одно). Открытое критическое замечание блокирует утверждение записи; поиск дубликатов сравнивает значения записей.",
     ]
-    text_block(s, X0, 5.72, CW, 1.2, [P(t, size=13.5, bullet="2E75B6", space=6, line=1.04) for t in notes])
+    text_block(s, X0, 5.72, CW, 1.2, [P(t, size=13.5, bullet="B45309", space=6, line=1.04) for t in notes])
 
 
 # 11. Импорт и экспорт --------------------------------------------------------- #
@@ -57,7 +57,7 @@ def s11(prs):
         "Фоновые задачи Celery: импорт, экспорт, проверки качества, поиск дубликатов, пересчёт критичности.",
         "У каждой задачи есть статус, число строк, число ошибок и отчёт для скачивания.",
     ]
-    text_block(s, X0, 1.4, 5.75, 4.4, [P(t, size=15, bullet="2E75B6", space=10, line=1.07) for t in bullets])
+    text_block(s, X0, 1.4, 5.75, 4.4, [P(t, size=15, bullet="B45309", space=10, line=1.07) for t in bullets])
     rect(s, X0, 6.02, CW, 0.72, fill=PALE)
     text_block(s, 0.85, 6.02, CW - 0.5, 0.72, [P(
         "Локально задачи выполняются синхронно (CELERY_TASK_ALWAYS_EAGER=1), "
@@ -77,7 +77,7 @@ def s12(prs):
         "Разделы API: /auth, /directories, /attributes, /records, /quality, /import-jobs, /export-jobs, /audit, /stats.",
         "API-клиенты, webhooks, ключи идемпотентности и учёт использования записей (RecordUsage).",
     ]
-    text_block(s, X0, 1.4, 5.75, 3.6, [P(t, size=14.5, bullet="2E75B6", space=9, line=1.06) for t in bullets])
+    text_block(s, X0, 1.4, 5.75, 3.6, [P(t, size=14.5, bullet="B45309", space=9, line=1.06) for t in bullets])
     rect(s, X0, 5.02, 5.75, 1.38, fill=LIGHT, line=SOFT, lw=0.75)
     code = [
         "GET /api/records/?directory=1",
@@ -102,7 +102,7 @@ def s13(prs):
         "Дашборд показывает 3 справочника, 9 записей (8 утверждено), критические замечания, кандидатов в дубликаты, открытые замечания и события за 24 часа; с него можно перейти к проверке качества, импорту и журналу.",
         "Журнал аудита фиксирует значимые действия: пользователь, IP-адрес, request_id, время и изменения before/after в JSON. Записи журнала не редактируются.",
     ]
-    text_block(s, X0, 5.72, CW, 1.2, [P(t, size=13.5, bullet="2E75B6", space=6, line=1.04) for t in notes])
+    text_block(s, X0, 5.72, CW, 1.2, [P(t, size=13.5, bullet="B45309", space=6, line=1.04) for t in notes])
 
 
 # 14. Демонстрация работы системы (видеозапись) -------------------------------- #
@@ -155,7 +155,7 @@ def s15(prs):
         "Сборка frontend: npm run build (Vite).",
         "GitHub Actions: два задания — backend и frontend; последний запуск на ветке main завершился успешно.",
     ]
-    text_block(s, X0, 1.8, lw, 3.9, [P(t, size=15, bullet="2E75B6", space=10, line=1.07) for t in bullets])
+    text_block(s, X0, 1.8, lw, 3.9, [P(t, size=15, bullet="B45309", space=10, line=1.07) for t in bullets])
 
     rx = 6.8
     rw = XR - rx
@@ -218,7 +218,7 @@ def s16(prs):
         "E2E-сценарии Playwright и нагрузочные тесты импорта.",
         "Управление схемами атрибутов и профилями маппинга из интерфейса.",
     ]
-    text_block(s, rx, 1.8, rw, 3.9, [P(t, size=14.5, bullet="2E75B6", space=10, line=1.07) for t in plans])
+    text_block(s, rx, 1.8, rw, 3.9, [P(t, size=14.5, bullet="B45309", space=10, line=1.07) for t in plans])
 
     rect(s, X0, 5.98, CW, 0.82, fill=NAVY)
     text_block(s, 0.9, 5.98, 8.4, 0.82, [P(
